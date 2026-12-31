@@ -1,4 +1,5 @@
 BriefReady
+link to the website https://brief-ready-path.base44.app
 BriefReady — Understand Before You Build.
 
 BriefReady is a project/client-request analysis application. It helps turn an original client message into a structured project brief by identifying confirmed requirements, unclear points, missing information, clarification questions, and project scope. The application also includes a dashboard for project history and an option to export a completed brief as a PDF.
