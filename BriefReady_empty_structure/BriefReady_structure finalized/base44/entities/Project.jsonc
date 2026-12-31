@@ -1,0 +1,209 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Project name"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Website",
+        "Mobile app",
+        "Web application",
+        "Design / branding",
+        "Marketing",
+        "Other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "blue",
+        "pink",
+        "yellow",
+        "gray"
+      ]
+    },
+    "client_message": {
+      "type": "string",
+      "description": "The original client request, verbatim"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One paragraph AI summary of the request"
+    },
+    "findings": {
+      "type": "array",
+      "description": "Requirement findings with their evidence and answers",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "green",
+              "yellow",
+              "red"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "reasoning": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer": {
+            "type": "string"
+          },
+          "skipped": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "brief": {
+      "type": "object",
+      "properties": {
+        "overview": {
+          "type": "string"
+        },
+        "confirmed_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approved_answers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "technical_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unanswered_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_gaps": {
+      "type": "number",
+      "description": "Unclear or missing findings without an answer"
+    },
+    "confirmed_count": {
+      "type": "number",
+      "description": "Findings confirmed with evidence"
+    },
+    "stale": {
+      "type": "boolean",
+      "description": "Answers changed after the brief was written"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Analysed",
+        "Brief ready"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ]
+    },
+    "sample": {
+      "type": "boolean",
+      "description": "Sample project created to show the app"
+    }
+  },
+  "required": [
+    "name",
+    "client_message"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
